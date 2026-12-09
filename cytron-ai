@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYTRON AI - Global Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Setup */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a0a;
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Background Grid Effect */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        /* Content Box */
+        .container {
+            text-align: center;
+            padding: 50px;
+            background: rgba(10, 10, 10, 0.8);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Glowing Title */
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 60px;
+            margin: 0 0 10px 0;
+            color: #00f3ff;
+            text-shadow: 0 0 10px #00f3ff, 0 0 20px #00f3ff, 0 0 40px #bc13fe;
+            letter-spacing: 3px;
+        }
+
+        p {
+            color: #a0a0a0;
+            font-size: 18px;
+            max-width: 500px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+        }
+
+        /* Buttons Container */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* General Button Style */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Invite Bot Button (Neon Blue) */
+        .btn-invite {
+            background-color: #00f3ff;
+            color: #0a0a0a;
+            box-shadow: 0 0 15px #00f3ff;
+        }
+
+        .btn-invite:hover {
+            background-color: #ffffff;
+            box-shadow: 0 0 25px #ffffff;
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* Support Server Button (Neon Purple) */
+        .btn-support {
+            background-color: transparent;
+            color: #bc13fe;
+            border: 2px solid #bc13fe;
+            box-shadow: 0 0 15px rgba(188, 19, 254, 0.5);
+        }
+
+        .btn-support:hover {
+            background-color: #bc13fe;
+            color: #ffffff;
+            box-shadow: 0 0 25px #bc13fe;
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* Owner Tag in Bottom Right */
+        .owner-tag {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 14px;
+            color: #666;
+            font-family: 'Orbitron', sans-serif;
+            transition: color 0.3s ease;
+        }
+
+        .owner-tag:hover {
+            color: #00f3ff;
+            text-shadow: 0 0 10px #00f3ff;
+        }
+
+        /* Fade In Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- CODE CỦA ROBOT MASCOT --- */
+        .robot-mascot {
+            position: fixed;
+            bottom: 20px;
+            right: -450px; /* Giấu ở ngoài màn hình */
+            display: flex;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.9);
+            border: 2px solid #00f3ff;
+            border-radius: 20px;
+            padding: 15px 25px 15px 15px;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+            /* Animation trượt ra, đợi, trượt vào */
+            animation: slideInOut 9s ease-in-out forwards; 
+            z-index: 999;
+        }
+
+        .robot-mascot img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin-right: 15px;
+            box-shadow: 0 0 15px #00f3ff;
+            object-fit: cover;
+        }
+
+        .speech-bubble {
+            background-color: #fff;
+            color: #0a0a0a;
+            padding: 12px 18px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            position: relative;
+            max-width: 250px;
+            line-height: 1.4;
+        }
+
+        /* Mũi nhọn của bong bóng chat */
+        .speech-bubble::before {
+            content: "";
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 10px 10px 10px 0;
+            border-style: solid;
+            border-color: transparent #fff transparent transparent;
+        }
+
+        /* Hiệu ứng trượt ra và trượt vào */
+        @keyframes slideInOut {
+            0% { right: -450px; opacity: 0; }
+            10% { right: 20px; opacity: 1; }   /* Trượt ra */
+            85% { right: 20px; opacity: 1; }   /* Đứng đợi */
+            100% { right: -450px; opacity: 0; } /* Trượt vào lại */
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 40px; }
+            .button-group { flex-direction: column; }
+            .owner-tag { bottom: 10px; right: 10px; font-size: 12px; }
+            .robot-mascot { padding: 10px; right: -350px; }
+            .robot-mascot img { width: 60px; height: 60px; }
+            .speech-bubble { font-size: 12px; max-width: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>CYTRON AI</h1>
+        <p>The Ultimate Global AI Assistant for your Discord Server. Chat, draw images, search the web, and manage your server with the power of artificial intelligence.</p>
+        
+        <div class="button-group">
+            <!-- Invite Bot Button -->
+            <a href="https://discord.com/oauth2/authorize?client_id=1576039105173917737&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" class="btn btn-invite">
+                ✉️ Invite Bot
+            </a>
+            
+            <!-- Join Support Server Button -->
+            <a href="https://discord.gg/EahPkHAyrq" target="_blank" class="btn btn-support">
+                💻 Join Support Server
+            </a>
+        </div>
+    </div>
+
+    <!-- Linh vật Robot -->
+    <div class="robot-mascot">
+        <!-- Đã gắn link ảnh của bro vào đây -->
+        <img src="https://i.postimg.cc/SNXTY1QL/IMG-3043.webp" alt="CYTRON Mascot">
+        <div class="speech-bubble">
+            Hello! We sincerely thank you for visiting our website 🥰
+        </div>
+    </div>
+
+    <!-- Owner Tag -->
+    <div class="owner-tag">
+        Owner: YangYang, YangZen
+    </div>
+
+</body>
+</html>
